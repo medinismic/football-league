@@ -1,0 +1,38 @@
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
+
+const Player = sequelize.define(
+  'Player',
+  {
+    name: {
+      type: DataTypes.STRING(100),
+      allowNull: false,
+    },
+    position: {
+      type: DataTypes.ENUM('GK', 'DEF', 'MID', 'FWD'),
+      allowNull: false,
+    },
+    shirtNumber: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    nationality: {
+      type: DataTypes.STRING(80),
+      allowNull: true,
+    },
+    birthDate: {
+      type: DataTypes.DATEONLY,
+      allowNull: true,
+    },
+    teamId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+  },
+  {
+    tableName: 'Players',
+    timestamps: true,
+  }
+);
+
+module.exports = Player;

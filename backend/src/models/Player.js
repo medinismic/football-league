@@ -11,6 +11,12 @@ const Player = sequelize.define(
     position: {
       type: DataTypes.ENUM('GK', 'DEF', 'MID', 'FWD'),
       allowNull: false,
+      validate: {
+        isIn: {
+          args: [['GK', 'DEF', 'MID', 'FWD']],
+          msg: 'Pozicija mora biti GK, DEF, MID ili FWD.',
+        },
+      },
     },
     shirtNumber: {
       type: DataTypes.INTEGER,

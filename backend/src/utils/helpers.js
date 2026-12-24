@@ -7,7 +7,7 @@ function pick(body, fields) {
     }
         return result;
 }
-function handleError(error, res) {
+function handleError(res, error) {
     if (error.name === 'SequelizeUniqueConstraintError') {
     return res.status(409).json({ message: 'Zapis s tim podacima već postoji.' });
     }

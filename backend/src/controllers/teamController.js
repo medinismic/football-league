@@ -10,7 +10,7 @@ async function getAll(req, res) {
         });
         res.json(teams);
     }catch (error) {
-        handleError(error, res);
+        handleError(res, error);
     }
 }
 
@@ -25,7 +25,7 @@ async function getById(req, res) {
         }
         res.json(team);
     } catch (error) {
-        handleError(error, res);
+        handleError(res, error);
     }
 }
 async function create(req, res) {
@@ -33,7 +33,7 @@ async function create(req, res) {
         const team = await Team.create(pick(req.body, FIELDS));
         res.status(201).json(team);
     } catch (error) {
-        handleError(error, res);
+        handleError(res, error);
     }
 }
 async function update(req, res) {

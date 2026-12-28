@@ -1,0 +1,40 @@
+<div class="login-wrapper">
+  <div class="panel login-card">
+    <h2>Prijava administratora</h2>
+    <p class="subtitle">Prijavite se za upravljanje ligom</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          placeholder="admin@liga.ba"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Lozinka</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+
+      <div class="error-msg" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-full" [disabled]="isLoading">
+        {{ isLoading ? 'Prijavljivanje...' : 'Prijavi se' }}
+      </button>
+    </form>
+  </div>
+</div>

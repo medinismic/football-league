@@ -1,0 +1,70 @@
+<div class="panel">
+  <div class="standings-header">
+    <h2>Tabela lige</h2>
+    <span class="subtitle">Sezona 2026/27</span>
+  </div>
+
+  <div *ngIf="isLoading" class="state-msg">Učitavanje tabele...</div>
+  <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
+
+  <div class="table-wrap" *ngIf="!isLoading && !errorMessage">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-pos">#</th>
+          <th>Tim</th>
+          <th class="col-num" title="Odigrano">OU</th>
+          <th class="col-num" title="Pobjede">P</th>
+          <th class="col-num" title="Neriješeno">N</th>
+          <th class="col-num" title="Porazi">I</th>
+          <th class="col-num" title="Postignuti golovi">GF</th>
+          <th class="col-num" title="Primljeni golovi">GA</th>
+          <th class="col-num" title="Gol-razlika">GR</th>
+          <th class="col-num" title="Bodovi">Bod</th>
+          <th>Forma</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of standings">
+          <td class="col-pos">{{ row.position }}</td>
+          <td class="team-cell">
+            <span
+              class="team-dot"
+              [style.background-color]="row.team.primaryColor || '#4be3a8'"
+            ></span>
+            <span class="team-name">{{ row.team.name }}</span>
+          </td>
+          <td class="col-num">{{ row.played }}</td>
+          <td class="col-num">{{ row.wins }}</td>
+          <td class="col-num">{{ row.draws }}</td>
+          <td class="col-num">{{ row.losses }}</td>
+          <td class="col-num">{{ row.goalsFor }}</td>
+          <td class="col-num">{{ row.goalsAgainst }}</td>
+          <td class="col-num">
+            {{ row.goalDifference > 0 ? '+' + row.goalDifference : row.goalDifference }}
+          </td>
+          <td class="col-num points">{{ row.points }}</td>
+          <td>
+            <div class="form-badges">
+              <span
+                *ngFor="let f of row.form"
+                class="form-badge"
+                [ngClass]="{
+                  'form-w': f === 'W',
+                  'form-d': f === 'D',
+                  'form-l': f === 'L'
+                }"
+              >
+                {{ f }}
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="standings.length === 0" class="state-msg">
+      Nema podataka za tabelu.
+    </div>
+  </div>
+</div>

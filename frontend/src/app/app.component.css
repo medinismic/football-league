@@ -1,0 +1,44 @@
+.app-header {
+  text-align: center;
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(26, 15, 46, 0.7);
+}
+
+.app-title {
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.app-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-nav a,
+.nav-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.app-nav a:hover,
+.nav-btn:hover {
+  color: var(--text);
+  background-color: var(--panel);
+}
+
+.app-nav a.active {
+  color: #140b24;
+  background-color: var(--accent);
+}

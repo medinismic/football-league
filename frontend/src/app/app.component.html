@@ -1,2 +1,20 @@
-<h1>Football League Manager</h1>
-<router-outlet />
+<header class="app-header">
+  <h1 class="app-title">Football League Manager</h1>
+
+  <nav class="app-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tabela</a>
+    <a routerLink="/matches" routerLinkActive="active">Utakmice</a>
+    <a routerLink="/teams" routerLinkActive="active">Timovi</a>
+    <a routerLink="/players" routerLinkActive="active">Igrači</a>
+
+    @if (auth.isLoggedIn()) {
+      <button class="nav-btn" (click)="logout()">Odjava</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Prijava</a>
+    }
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>

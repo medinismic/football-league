@@ -7,8 +7,9 @@ export class PlayerService {
   private http = inject(HttpClient);
   private url = '/api/players';
 
-  getAll() {
-    return this.http.get<Player[]>(this.url);
+  getAll(teamId?: number) {
+    const query = teamId ? `?teamId=${teamId}` : '';
+    return this.http.get<Player[]>(`${this.url}${query}`);
   }
 
   getById(id: number) {

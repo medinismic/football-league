@@ -149,3 +149,104 @@ tbody tr:hover {
     padding: 14px;
   }
 }
+/* ===== Uljepšavanje dizajna ===== */
+:root {
+  --primary: var(--accent);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background: radial-gradient(circle at top, #4a2a8a 0%, var(--bg-dark) 60%) fixed;
+}
+
+/* Zaglavlje */
+body .app-header.app-header {
+  border-bottom: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+body .app-header .app-title {
+  font-size: 30px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+body .app-header.app-header .app-nav.app-nav a,
+body .app-header .nav-btn {
+  border-radius: 999px;
+  padding: 7px 18px;
+}
+
+/* Paneli i dugmad */
+body .panel {
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+body .btn {
+  border-radius: 999px;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+body .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* Forme i padajući meniji */
+body input,
+body select {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-dark);
+  color: var(--text);
+}
+
+/* Tabele */
+body th {
+  background-color: rgba(26, 15, 46, 0.6);
+  letter-spacing: 0.5px;
+}
+
+body tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+body tbody tr:hover {
+  background-color: var(--panel-hover);
+}
+
+/* Zone na tabeli: Liga prvaka, Evropska liga, ispadanje */
+app-standings > .panel:first-of-type tbody tr:nth-child(-n + 4) td:first-child {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+app-standings > .panel:first-of-type tbody tr:nth-child(5) td:first-child {
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+app-standings > .panel:first-of-type tbody tr:nth-child(n + 18) td:first-child {
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+
+/* Kartice timova i utakmica */
+body .team-card.team-card,
+body .match-card.match-card {
+  border-radius: 14px;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+body .team-card.team-card:hover,
+body .match-card.match-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+/* Veći grbovi */
+body .team-card app-team-badge .badge-circle,
+body .team-header app-team-badge .badge-circle {
+  width: 52px;
+  height: 52px;
+  font-size: 14px;
+}

@@ -1,0 +1,37 @@
+<div class="panel">
+  <div class="teams-header">
+    <h2>Timovi</h2>
+    <span class="subtitle">{{ teams.length }} klubova</span>
+  </div>
+
+  @if (isLoading) {
+    <div class="state-msg">Učitavanje timova...</div>
+  } @else if (errorMessage) {
+    <div class="error-msg">{{ errorMessage }}</div>
+  } @else {
+    <div class="teams-grid">
+      @for (team of teams; track team.id) {
+        <a [routerLink]="['/teams', team.id]" class="team-card">
+          <app-team-badge
+            [shortName]="team.shortName"
+            [color]="team.primaryColor || '#4be3a8'"
+            [logoUrl]="team.logoUrl"
+          />
+          <div class="team-info">
+            <h3>{{ team.name }}</h3>
+            @if (team.city || team.stadium) {
+              <p class="team-meta">
+                {{ team.city }}
+                @if (team.city && team.stadium) { • }
+                {{ team.stadium }}
+              </p>
+            }
+            @if (team.foundedYear) {
+              <span class="team-year">Osnovan: {{ team.foundedYear }}.</span>
+            }
+          </div>
+        </a>
+      }
+    </div>
+  }
+</div>

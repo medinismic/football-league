@@ -4,6 +4,7 @@ import { StandingsComponent } from './pages/standings/standings.component';
 import { TeamsComponent } from './pages/teams/teams.component';
 import { TeamDetailComponent } from './pages/team-detail/team-detail.component';
 import { MatchesComponent } from './pages/matches/matches.component';
+import { PlayersComponent } from './pages/players/players.component';
 
 export const routes: Routes = [
   { path: '', component: StandingsComponent },
@@ -12,4 +13,5 @@ export const routes: Routes = [
   { path: 'teams/:id', component: TeamDetailComponent },
   { path: 'matches', component: MatchesComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'players', component: PlayersComponent },
 ];

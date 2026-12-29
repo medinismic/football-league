@@ -1,0 +1,91 @@
+<div class="panel">
+  <h2>Igrači</h2>
+
+  <div style="display: flex; gap: 12px; align-items: center; margin: 14px 0; flex-wrap: wrap;">
+    <select [(ngModel)]="selectedTeamId" (change)="loadPlayers()" style="padding: 8px; border-radius: 6px;">
+      <option value="">Svi timovi</option>
+      @for (t of teams; track t.id) {
+        <option [value]="t.id">{{ t.name }}</option>
+      }
+    </select>
+
+    @if (auth.isLoggedIn()) {
+      <button class="btn" (click)="openCreate()">+ Dodaj igrača</button>
+    }
+  </div>
+
+  @if (error) {
+    <p class="error-msg">{{ error }}</p>
+  }
+
+  @if (showForm && auth.isLoggedIn()) {
+    <div class="panel" style="margin-top: 12px;">
+      <h3>{{ editingId ? 'Izmijeni igrača' : 'Novi igrač' }}</h3>
+      <form (ngSubmit)="save()">
+        <div class="form-group">
+          <label>Ime i prezime</label>
+          <input type="text" [(ngModel)]="form.name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label>Pozicija</label>
+          <select [(ngModel)]="form.position" name="position" required>
+            <option value="GK">GK</option>
+            <option value="DEF">DEF</option>
+            <option value="MID">MID</option>
+            <option value="FWD">FWD</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Broj dresa</label>
+          <input type="number" [(ngModel)]="form.shirtNumber" name="shirtNumber" min="1" max="99" required />
+        </div>
+        <div class="form-group">
+          <label>Nacionalnost</label>
+          <input type="text" [(ngModel)]="form.nationality" name="nationality" />
+        </div>
+        <div class="form-group">
+          <label>Tim</label>
+          <select [(ngModel)]="form.teamId" name="teamId" required>
+            @for (t of teams; track t.id) {
+              <option [value]="t.id">{{ t.name }}</option>
+            }
+          </select>
+        </div>
+        <button type="submit" class="btn">Sačuvaj</button>
+        <button type="button" class="btn btn-secondary" (click)="showForm = false" style="margin-left: 8px;">Otkaži</button>
+      </form>
+    </div>
+  }
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Ime</th>
+          <th>Pozicija</th>
+          <th>Broj</th>
+          <th>Tim</th>
+          @if (auth.isLoggedIn()) {
+            <th>Akcije</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of players; track p.id) {
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.position }}</td>
+            <td>#{{ p.shirtNumber }}</td>
+            <td>{{ p.team?.name || '-' }}</td>
+            @if (auth.isLoggedIn()) {
+              <td>
+                <button class="btn btn-secondary" (click)="openEdit(p.id)">Izmijeni</button>
+                <button class="btn btn-danger" (click)="remove(p)" style="margin-left: 6px;">Obriši</button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

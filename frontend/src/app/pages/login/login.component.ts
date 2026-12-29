@@ -15,12 +15,24 @@ export class LoginComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
+  name = '';
   email = '';
   password = '';
   errorMessage = '';
   isLoading = false;
+  isRegisterMode = false;
+
+  toggleMode(): void {
+    this.isRegisterMode = !this.isRegisterMode;
+    this.errorMessage = '';
+  }
 
   onSubmit(): void {
+    if (this.isRegisterMode && !this.name.trim()) {
+      this.errorMessage = 'Unesite ime.';
+      return;
+    }
+
     if (!this.email || !this.password) {
       this.errorMessage = 'Unesite email i lozinku.';
       return;
@@ -29,7 +41,11 @@ export class LoginComponent {
     this.isLoading = true;
     this.errorMessage = '';
 
-    this.authService.login(this.email, this.password).subscribe({
+    const request$ = this.isRegisterMode
+      ? this.authService.register(this.name.trim(), this.email, this.password)
+      : this.authService.login(this.email, this.password);
+
+    request$.subscribe({
       next: () => {
         this.isLoading = false;
         this.router.navigate(['/']);
@@ -37,7 +53,10 @@ export class LoginComponent {
       error: (err) => {
         this.isLoading = false;
         this.errorMessage =
-          err?.error?.message || 'Pogrešan email ili lozinka.';
+          err?.error?.message ||
+          (this.isRegisterMode
+            ? 'Greška pri registraciji.'
+            : 'Pogrešan email ili lozinka.');
       },
     });
   }

@@ -1,0 +1,64 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.state-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px 0;
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-title h2 {
+  margin-bottom: 4px;
+}
+
+.team-meta {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.roster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.shirt-num {
+  color: var(--gold);
+  font-weight: 700;
+  width: 50px;
+}
+
+.player-name {
+  font-weight: 600;
+}
+
+.pos-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}

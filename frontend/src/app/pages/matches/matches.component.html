@@ -1,0 +1,94 @@
+<div class="panel">
+  <div class="matches-header">
+    <div>
+      <h2>Utakmice</h2>
+      <span class="subtitle">{{ filteredMatches.length }} utakmica</span>
+    </div>
+
+    <div class="filter-box">
+      <label for="roundFilter">Kolo:</label>
+      <select id="roundFilter" [(ngModel)]="selectedRound">
+        <option [ngValue]="0">Sva kola</option>
+        @for (r of rounds; track r) {
+          <option [ngValue]="r">{{ r }}. kolo</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="state-msg">Učitavanje utakmica...</div>
+  } @else if (errorMessage) {
+    <div class="error-msg">{{ errorMessage }}</div>
+  } @else {
+    <div class="matches-list">
+      @for (match of filteredMatches; track match.id) {
+        <div class="match-card">
+          <div class="match-meta">
+            <span class="round-pill">{{ match.round }}. kolo</span>
+            <span class="match-date">{{ match.matchDate | date:'dd.MM.yyyy. HH:mm' }}</span>
+            <span
+              class="status-pill"
+              [class.played]="match.status === 'played'"
+            >
+              {{ match.status === 'played' ? 'Odigrano' : 'Zakazano' }}
+            </span>
+          </div>
+
+          <div class="match-body">
+            <div class="team home">
+              <span class="team-name">{{ match.homeTeam?.name || ('Tim #' + match.homeTeamId) }}</span>
+              <app-team-badge
+                [shortName]="match.homeTeam?.shortName || 'HOM'"
+                [color]="match.homeTeam?.primaryColor || '#4be3a8'"
+                [logoUrl]="match.homeTeam?.logoUrl"
+              />
+            </div>
+
+            <div class="score-box">
+              @if (editingMatchId === match.id) {
+                <div class="score-edit">
+                  <input type="number" min="0" [(ngModel)]="editHomeGoals" />
+                  <span>:</span>
+                  <input type="number" min="0" [(ngModel)]="editAwayGoals" />
+                </div>
+              } @else if (match.status === 'played') {
+                <span class="score-text">{{ match.homeGoals }} : {{ match.awayGoals }}</span>
+              } @else {
+                <span class="score-vs">VS</span>
+              }
+            </div>
+
+            <div class="team away">
+              <app-team-badge
+                [shortName]="match.awayTeam?.shortName || 'AWY'"
+                [color]="match.awayTeam?.primaryColor || '#f5c542'"
+                [logoUrl]="match.awayTeam?.logoUrl"
+              />
+              <span class="team-name">{{ match.awayTeam?.name || ('Tim #' + match.awayTeamId) }}</span>
+            </div>
+          </div>
+
+          @if (auth.isLoggedIn()) {
+            <div class="match-actions">
+              @if (editingMatchId === match.id) {
+                <button class="btn btn-sm" (click)="saveScore(match)" [disabled]="isSaving">
+                  Sačuvaj
+                </button>
+                <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">
+                  Otkaži
+                </button>
+              } @else {
+                <button class="btn btn-secondary btn-sm" (click)="startEdit(match)">
+                  {{ match.status === 'played' ? 'Izmijeni rezultat' : 'Unesi rezultat' }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      } @empty {
+        <div class="state-msg">Nema utakmica za odabrano kolo.</div>
+      }
+    </div>
+  }
+</div>

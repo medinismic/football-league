@@ -1,0 +1,169 @@
+.matches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.filter-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-box label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.filter-box select {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-dark);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.state-msg {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.match-card {
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.match-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.round-pill {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.status-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: rgba(184, 173, 217, 0.15);
+  color: var(--text-muted);
+}
+
+.status-pill.played {
+  background-color: rgba(75, 227, 168, 0.15);
+  color: var(--accent);
+}
+
+.match-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team.home {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.team.away {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.team-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.score-box {
+  min-width: 90px;
+  text-align: center;
+}
+
+.score-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.score-vs {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.score-edit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.score-edit input {
+  width: 48px;
+  padding: 4px 6px;
+  text-align: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background-color: var(--panel);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.match-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .match-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .team.home,
+  .team.away {
+    justify-content: center;
+    text-align: center;
+  }
+}

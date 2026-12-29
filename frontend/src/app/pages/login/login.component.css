@@ -31,3 +31,24 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.toggle-mode {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary, #2563eb);
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 4px;
+  padding: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}

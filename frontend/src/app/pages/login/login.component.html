@@ -1,9 +1,23 @@
 <div class="login-wrapper">
   <div class="panel login-card">
-    <h2>Prijava administratora</h2>
-    <p class="subtitle">Prijavite se za upravljanje ligom</p>
+    <h2>{{ isRegisterMode ? 'Registracija' : 'Prijava administratora' }}</h2>
+    <p class="subtitle">
+      {{ isRegisterMode ? 'Kreirajte profil za upravljanje ligom' : 'Prijavite se za upravljanje ligom' }}
+    </p>
 
     <form (ngSubmit)="onSubmit()">
+      <div class="form-group" *ngIf="isRegisterMode">
+        <label for="name">Ime</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [(ngModel)]="name"
+          placeholder="Vaše ime"
+          required
+        />
+      </div>
+
       <div class="form-group">
         <label for="email">Email</label>
         <input
@@ -33,8 +47,19 @@
       </div>
 
       <button type="submit" class="btn btn-full" [disabled]="isLoading">
-        {{ isLoading ? 'Prijavljivanje...' : 'Prijavi se' }}
+        {{
+          isLoading
+            ? (isRegisterMode ? 'Registracija...' : 'Prijavljivanje...')
+            : (isRegisterMode ? 'Registruj se' : 'Prijavi se')
+        }}
       </button>
     </form>
+
+    <div class="toggle-mode">
+      <span>{{ isRegisterMode ? 'Već imate profil?' : 'Nemate profil?' }}</span>
+      <button type="button" class="link-btn" (click)="toggleMode()">
+        {{ isRegisterMode ? 'Prijavite se' : 'Registrujte se' }}
+      </button>
+    </div>
   </div>
 </div>

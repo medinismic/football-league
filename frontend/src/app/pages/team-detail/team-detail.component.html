@@ -1,0 +1,58 @@
+<a routerLink="/teams" class="back-link">← Nazad na timove</a>
+
+@if (isLoading) {
+  <div class="panel state-msg">Učitavanje tima...</div>
+} @else if (errorMessage) {
+  <div class="panel error-msg">{{ errorMessage }}</div>
+} @else if (team) {
+  <div class="panel team-header">
+    <app-team-badge
+      [shortName]="team.shortName"
+      [color]="team.primaryColor || '#4be3a8'"
+      [logoUrl]="team.logoUrl"
+    />
+    <div class="team-title">
+      <h2>{{ team.name }}</h2>
+      <p class="team-meta">
+        @if (team.city) { {{ team.city }} }
+        @if (team.city && team.stadium) { • }
+        @if (team.stadium) { {{ team.stadium }} }
+        @if (team.foundedYear) { • Osnovan {{ team.foundedYear }}. }
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="roster-header">
+      <h3>Sastav ekipe</h3>
+      <span class="subtitle">{{ team.players?.length || 0 }} igrača</span>
+    </div>
+
+    @if (team.players && team.players.length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Igrač</th>
+              <th>Pozicija</th>
+              <th>Nacionalnost</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (player of team.players; track player.id) {
+              <tr>
+                <td class="shirt-num">{{ player.shirtNumber }}</td>
+                <td class="player-name">{{ player.name }}</td>
+                <td><span class="pos-badge">{{ player.position }}</span></td>
+                <td>{{ player.nationality || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="state-msg">Ovaj tim još nema unesenih igrača.</div>
+    }
+  </div>
+}

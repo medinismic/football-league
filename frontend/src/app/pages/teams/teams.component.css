@@ -1,0 +1,56 @@
+.teams-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.state-msg {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border);
+  transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.team-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background-color: var(--panel-hover);
+}
+
+.team-info h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.team-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.team-year {
+  font-size: 12px;
+  color: var(--accent);
+}

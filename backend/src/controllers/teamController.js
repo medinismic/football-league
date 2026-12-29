@@ -1,4 +1,4 @@
-const {Team, Player} = require('../models');
+const { Team, Player, Match } = require('../models');
 const { pick, handleError } = require('../utils/helpers');
 
 const FIELDS = ['name', 'shortName', 'city', 'stadium', 'foundedYear', 'primaryColor', 'logoUrl'];
@@ -30,6 +30,10 @@ async function getById(req, res) {
 }
 async function create(req, res) {
     try {
+        const matchCount = await Match.count();
+        if (matchCount > 0) {
+            return res.status(400).json({ message: 'Liga je u toku. Nije moguće dodavati klubove.' });
+        }
         const team = await Team.create(pick(req.body, FIELDS));
         res.status(201).json(team);
     } catch (error) {
@@ -51,6 +55,10 @@ async function update(req, res) {
 
 async function remove(req, res) {
   try {
+    const matchCount = await Match.count();
+    if (matchCount > 0) {
+      return res.status(400).json({ message: 'Liga je u toku. Nije moguće brisati klubove.' });
+    }
     const team = await Team.findByPk(req.params.id);
     if (!team) {
       return res.status(404).json({ message: 'Tim nije pronađen.' });

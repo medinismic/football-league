@@ -15,6 +15,7 @@ export interface Player {
   name: string;
   position: 'GK' | 'DEF' | 'MID' | 'FWD';
   shirtNumber: number;
+  goals?: number;
   nationality?: string;
   birthDate?: string;
   teamId: number;

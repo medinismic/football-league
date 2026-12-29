@@ -2,25 +2,46 @@
   <div class="matches-header">
     <div>
       <h2>Utakmice</h2>
-      <span class="subtitle">{{ filteredMatches.length }} utakmica</span>
+      <span class="subtitle">{{ matches.length }} utakmica ukupno</span>
     </div>
 
-    <div class="filter-box">
-      <label for="roundFilter">Kolo:</label>
-      <select id="roundFilter" [(ngModel)]="selectedRound">
-        <option [ngValue]="0">Sva kola</option>
-        @for (r of rounds; track r) {
-          <option [ngValue]="r">{{ r }}. kolo</option>
-        }
-      </select>
-    </div>
+    @if (rounds.length > 0) {
+      <div class="round-pager">
+        <button
+          class="btn btn-secondary btn-sm"
+          (click)="prevRound()"
+          [disabled]="currentRoundIndex <= 0"
+        >
+          ← Prethodno
+        </button>
+
+        <select id="roundFilter" [(ngModel)]="selectedRound">
+          @for (r of rounds; track r) {
+            <option [ngValue]="r">Kolo {{ r }} / {{ rounds.length }}</option>
+          }
+        </select>
+
+        <button
+          class="btn btn-secondary btn-sm"
+          (click)="nextRound()"
+          [disabled]="currentRoundIndex >= rounds.length - 1"
+        >
+          Sljedeće →
+        </button>
+      </div>
+    }
   </div>
 
   @if (isLoading) {
     <div class="state-msg">Učitavanje utakmica...</div>
   } @else if (errorMessage) {
     <div class="error-msg">{{ errorMessage }}</div>
+  } @else if (matches.length === 0) {
+    <div class="state-msg">
+      Liga još nije pokrenuta. Dodajte klubove i pokrenite ligu na stranici Tabela.
+    </div>
   } @else {
+    <h3 class="round-subheading">Kolo {{ selectedRound }}</h3>
     <div class="matches-list">
       @for (match of filteredMatches; track match.id) {
         <div class="match-card">
@@ -70,6 +91,36 @@
           </div>
 
           @if (auth.isLoggedIn()) {
+            @if (editingMatchId === match.id && (homePlayers.length > 0 || awayPlayers.length > 0)) {
+              <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px;">
+                @if (editHomeGoals > 0 && homePlayers.length > 0) {
+                  <div>
+                    <strong>Strijelci ({{ match.homeTeam?.shortName }}):</strong>
+                    @for (i of homeGoalSlots; track i) {
+                      <select [(ngModel)]="homeScorers[i]" style="margin-left: 6px; padding: 3px 6px; border-radius: 4px; background: var(--panel); color: var(--text); border: 1px solid var(--border);">
+                        <option [ngValue]="null">--</option>
+                        @for (p of homePlayers; track p.id) {
+                          <option [ngValue]="p.id">{{ p.name }}</option>
+                        }
+                      </select>
+                    }
+                  </div>
+                }
+                @if (editAwayGoals > 0 && awayPlayers.length > 0) {
+                  <div>
+                    <strong>Strijelci ({{ match.awayTeam?.shortName }}):</strong>
+                    @for (i of awayGoalSlots; track i) {
+                      <select [(ngModel)]="awayScorers[i]" style="margin-left: 6px; padding: 3px 6px; border-radius: 4px; background: var(--panel); color: var(--text); border: 1px solid var(--border);">
+                        <option [ngValue]="null">--</option>
+                        @for (p of awayPlayers; track p.id) {
+                          <option [ngValue]="p.id">{{ p.name }}</option>
+                        }
+                      </select>
+                    }
+                  </div>
+                }
+              </div>
+            }
             <div class="match-actions">
               @if (editingMatchId === match.id) {
                 <button class="btn btn-sm" (click)="saveScore(match)" [disabled]="isSaving">

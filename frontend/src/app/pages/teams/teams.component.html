@@ -1,36 +1,97 @@
 <div class="panel">
   <div class="teams-header">
-    <h2>Timovi</h2>
-    <span class="subtitle">{{ teams.length }} klubova</span>
+    <div>
+      <h2>Timovi</h2>
+      <span class="subtitle">{{ teams.length }} klubova</span>
+    </div>
+
+    @if (auth.isLoggedIn() && !leagueStarted) {
+      <button class="btn" (click)="openCreate()">+ Dodaj klub</button>
+    }
   </div>
+
+  @if (auth.isLoggedIn() && leagueStarted) {
+    <p class="subtitle" style="margin-bottom: 14px;">
+      Liga je u toku — dodavanje i brisanje klubova je zaključano.
+    </p>
+  }
+
+  @if (errorMessage) {
+    <div class="error-msg">{{ errorMessage }}</div>
+  }
+
+  @if (showForm && auth.isLoggedIn()) {
+    <div class="panel" style="margin-bottom: 18px;">
+      <h3>{{ editingId ? 'Izmijeni klub' : 'Novi klub' }}</h3>
+      <form (ngSubmit)="save()">
+        <div class="form-group">
+          <label>Naziv kluba</label>
+          <input type="text" [(ngModel)]="form.name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label>Skraćenica (3 slova)</label>
+          <input type="text" [(ngModel)]="form.shortName" name="shortName" maxlength="5" required />
+        </div>
+        <div class="form-group">
+          <label>Grad</label>
+          <input type="text" [(ngModel)]="form.city" name="city" />
+        </div>
+        <div class="form-group">
+          <label>Stadion</label>
+          <input type="text" [(ngModel)]="form.stadium" name="stadium" />
+        </div>
+        <div class="form-group">
+          <label>Godina osnivanja</label>
+          <input type="number" [(ngModel)]="form.foundedYear" name="foundedYear" />
+        </div>
+        <div class="form-group">
+          <label>Boja kluba</label>
+          <input type="color" [(ngModel)]="form.primaryColor" name="primaryColor" style="height: 40px; padding: 4px;" />
+        </div>
+        <div class="form-group">
+          <label>URL grba (opcionalno)</label>
+          <input type="text" [(ngModel)]="form.logoUrl" name="logoUrl" />
+        </div>
+        <button type="submit" class="btn">Sačuvaj</button>
+        <button type="button" class="btn btn-secondary" (click)="showForm = false" style="margin-left: 8px;">Otkaži</button>
+      </form>
+    </div>
+  }
 
   @if (isLoading) {
     <div class="state-msg">Učitavanje timova...</div>
-  } @else if (errorMessage) {
-    <div class="error-msg">{{ errorMessage }}</div>
   } @else {
     <div class="teams-grid">
       @for (team of teams; track team.id) {
-        <a [routerLink]="['/teams', team.id]" class="team-card">
-          <app-team-badge
-            [shortName]="team.shortName"
-            [color]="team.primaryColor || '#4be3a8'"
-            [logoUrl]="team.logoUrl"
-          />
-          <div class="team-info">
-            <h3>{{ team.name }}</h3>
-            @if (team.city || team.stadium) {
-              <p class="team-meta">
-                {{ team.city }}
-                @if (team.city && team.stadium) { • }
-                {{ team.stadium }}
-              </p>
-            }
-            @if (team.foundedYear) {
-              <span class="team-year">Osnovan: {{ team.foundedYear }}.</span>
-            }
-          </div>
-        </a>
+        <div class="team-card">
+          <a [routerLink]="['/teams', team.id]" class="team-card-link">
+            <app-team-badge
+              [shortName]="team.shortName"
+              [color]="team.primaryColor || '#4be3a8'"
+              [logoUrl]="team.logoUrl"
+            />
+            <div class="team-info">
+              <h3>{{ team.name }}</h3>
+              @if (team.city || team.stadium) {
+                <p class="team-meta">
+                  {{ team.city }}
+                  @if (team.city && team.stadium) { • }
+                  {{ team.stadium }}
+                </p>
+              }
+              @if (team.foundedYear) {
+                <span class="team-year">Osnovan: {{ team.foundedYear }}.</span>
+              }
+            </div>
+          </a>
+
+          @if (auth.isLoggedIn() && !leagueStarted) {
+            <div class="team-actions">
+              <button class="btn btn-secondary btn-sm" (click)="openEdit(team.id)">Izmijeni</button>
+              <button class="btn btn-danger btn-sm" (click)="remove(team)">Obriši</button>
+            </div>
+          }
+        </div>
       }
     </div>
   }

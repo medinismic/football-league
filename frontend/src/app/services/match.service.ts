@@ -19,11 +19,19 @@ export class MatchService {
     return this.http.post<Match>(this.url, data);
   }
 
-  update(id: number, data: Partial<Match>) {
+  update(id: number, data: Partial<Match> & { scorerIds?: number[] }) {
     return this.http.put<Match>(`${this.url}/${id}`, data);
   }
 
   delete(id: number) {
     return this.http.delete(`${this.url}/${id}`);
+  }
+
+  generateSchedule() {
+    return this.http.post<{ message: string; count: number }>(`${this.url}/generate`, {});
+  }
+
+  resetLeague() {
+    return this.http.delete<{ message: string }>(`${this.url}/reset`);
   }
 }

@@ -24,13 +24,32 @@
 
 .team-card {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
   padding: 16px;
   border-radius: 8px;
   background-color: var(--bg-dark);
   border: 1px solid var(--border);
   transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.team-card-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.team-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
 }
 
 .team-card:hover {

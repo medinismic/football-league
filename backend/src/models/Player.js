@@ -22,6 +22,11 @@ const Player = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
     },
+    goals: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
+    },
     nationality: {
       type: DataTypes.STRING(80),
       allowNull: true,

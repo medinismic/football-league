@@ -1,7 +1,22 @@
 <div class="panel">
   <div class="standings-header">
-    <h2>Tabela lige</h2>
-    <span class="subtitle">Sezona 2026/27</span>
+    <div>
+      <h2>Tabela lige</h2>
+      <span class="subtitle">Sezona 2026/27</span>
+    </div>
+
+    <div *ngIf="auth.isLoggedIn()">
+      <button *ngIf="!leagueStarted" class="btn" (click)="startLeague()">
+        Pokreni ligu (Generiši raspored)
+      </button>
+      <button *ngIf="leagueStarted" class="btn btn-danger" (click)="finishLeague()">
+        Završi i resetuj ligu
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="winnerMessage" class="panel" style="border-color: var(--gold); color: var(--gold); font-weight: 700; text-align: center;">
+    🏆 {{ winnerMessage }}
   </div>
 
   <div *ngIf="isLoading" class="state-msg">Učitavanje tabele...</div>
@@ -66,5 +81,32 @@
     <div *ngIf="standings.length === 0" class="state-msg">
       Nema podataka za tabelu.
     </div>
+  </div>
+</div>
+
+<div class="panel" *ngIf="topScorers.length > 0">
+  <div class="standings-header">
+    <h3>Lista strijelaca</h3>
+    <span class="subtitle">Top 10</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-pos">#</th>
+          <th>Igrač</th>
+          <th>Tim</th>
+          <th class="col-num">Golovi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of topScorers; let i = index">
+          <td class="col-pos">{{ i + 1 }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.team?.name || '-' }}</td>
+          <td class="col-num points">{{ p.goals }}</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>

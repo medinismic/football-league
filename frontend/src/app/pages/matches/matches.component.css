@@ -12,24 +12,32 @@
   font-size: 14px;
 }
 
-.filter-box {
+.round-pager {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.filter-box label {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.filter-box select {
+.round-pager select {
   padding: 7px 12px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background-color: var(--bg-dark);
   color: var(--text);
   font-size: 14px;
+}
+
+.round-pager button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.round-subheading {
+  margin-bottom: 12px;
+  font-size: 17px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
 }
 
 .state-msg {

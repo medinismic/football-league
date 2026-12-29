@@ -2,7 +2,7 @@
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const { connectDB } = require('../config/db');
-const { sequelize, User, Team, Player, Match } = require('../models');
+const { sequelize, User, Team } = require('../models');
 
 // Klubovi: naziv, skraćenica, grad, stadion, godina osnivanja, boja.
 const CLUBS = [
@@ -28,49 +28,6 @@ const CLUBS = [
   ['Tottenham Hotspur', 'TOT', 'London', 'Tottenham Hotspur Stadium', 1882, '#132257'],
 ];
 
-// Formacija 4-3-3: golman, 4 odbrambena, 3 vezna i 3 napadača.
-const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
-
-const TOTAL_ROUNDS = 10;
-const PLAYED_ROUNDS = 8;
-const FIRST_ROUND_DATE = new Date('2026-10-31T15:00:00Z');
-
-// Pravi generator koji za isti "seed" uvijek daje isti niz brojeva.
-function createRandom(seed) {
-  return function () {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-}
-
-// Vraća broj golova; manji rezultati su češći.
-function randomGoals(random) {
-  const goals = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4];
-  return goals[Math.floor(random() * goals.length)];
-}
-
-// "Circle" algoritam: prvi tim stoji, ostali rotiraju za jedno mjesto po kolu.
-function createSchedule(teamIds, rounds) {
-  const ids = [...teamIds];
-  const schedule = [];
-
-  for (let round = 1; round <= rounds; round++) {
-    for (let i = 0; i < ids.length / 2; i++) {
-      let home = ids[i];
-      let away = ids[ids.length - 1 - i];
-      // Svako drugo kolo mijenjamo domaćina i gosta.
-      if (round % 2 === 0) {
-        [home, away] = [away, home];
-      }
-      schedule.push({ round, homeTeamId: home, awayTeamId: away });
-    }
-    // Zadnji tim prebacujemo na drugo mjesto.
-    ids.splice(1, 0, ids.pop());
-  }
-  return schedule;
-}
-
-// Glavna funkcija koja puni bazu.
 async function seed() {
   await connectDB();
   // force: true briše postojeće tabele i pravi ih ponovo.
@@ -87,36 +44,7 @@ async function seed() {
     teams.push(await Team.create({ name, shortName, city, stadium, foundedYear, primaryColor }));
   }
 
-  // Svaki klub dobija 11 igrača s privremenim imenima.
-  const players = teams.flatMap((team) =>
-    POSITIONS.map((position, index) => ({
-      name: `${team.shortName} Igrač ${index + 1}`,
-      position,
-      shirtNumber: index + 1,
-      teamId: team.id,
-    }))
-  );
-  await Player.bulkCreate(players);
-
-  const random = createRandom(2026);
-  const schedule = createSchedule(teams.map((team) => team.id), TOTAL_ROUNDS);
-
-  const matches = schedule.map((match) => {
-    const played = match.round <= PLAYED_ROUNDS;
-    const matchDate = new Date(FIRST_ROUND_DATE);
-    matchDate.setUTCDate(matchDate.getUTCDate() + (match.round - 1) * 7);
-
-    return {
-      ...match,
-      matchDate,
-      homeGoals: played ? randomGoals(random) : null,
-      awayGoals: played ? randomGoals(random) : null,
-      status: played ? 'played' : 'scheduled',
-    };
-  });
-  await Match.bulkCreate(matches);
-
-  console.log(`Ubačeno: ${teams.length} timova, ${players.length} igrača, ${matches.length} utakmica.`);
+  console.log(`Ubačeno: admin i ${teams.length} timova.`);
 }
 
 seed()
